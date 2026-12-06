@@ -3,7 +3,6 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import {
-  ArrowRight,
   ExternalLink,
   Layers,
   MessageCircle,
@@ -21,6 +20,8 @@ import {
 import SiteNavbar from "@/components/SiteNavbar";
 import SiteFooter from "@/components/SiteFooter";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import HomeQuoteCalculator from "@/components/HomeQuoteCalculator";
+import HomeFaqSection from "@/components/HomeFaqSection";
 import {
   BILLING_CYCLE_LABELS,
   buildWhatsAppUrl,
@@ -664,37 +665,17 @@ export default function PublicHomeClient({
           </div>
         </section>
 
-        {/* BANNER CTA FINAL */}
-        <section className="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-          <div className="linear-panel rounded-3xl p-7 sm:p-12 text-center relative overflow-hidden">
-            <div className="top-light-ray mb-7" />
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-              ¿Listo para ordenar tu negocio sin complicaciones?
-            </h2>
-            <p className="text-sm text-slate-300 mt-3 max-w-xl mx-auto">
-              Conoce al equipo detrás de {companyName} o escríbenos hoy por
-              WhatsApp para tu prueba gratuita de 15 días.
-            </p>
-            <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
-              <a
-                href={waHeroHref}
-                target="_blank"
-                rel="noreferrer"
-                className="w-full sm:w-auto px-7 py-3.5 rounded-xl text-sm font-bold text-white btn-linear-primary inline-flex items-center justify-center gap-2"
-              >
-                <MessageCircle className="w-4 h-4" />
-                Escribir por WhatsApp
-              </a>
-              <Link
-                href="/nosotros"
-                className="w-full sm:w-auto px-7 py-3.5 rounded-xl text-sm font-semibold text-slate-100 btn-linear-secondary inline-flex items-center justify-center gap-1.5"
-              >
-                Conoce a Nosotros
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
-        </section>
+        {/* COTIZADOR RÁPIDO INTERACTIVO */}
+        <HomeQuoteCalculator
+          companyName={companyName}
+          whatsappPhone={settings?.whatsapp_phone}
+        />
+
+        {/* PREGUNTAS FRECUENTES */}
+        <HomeFaqSection
+          companyName={companyName}
+          whatsappPhone={settings?.whatsapp_phone}
+        />
       </main>
 
       <SiteFooter

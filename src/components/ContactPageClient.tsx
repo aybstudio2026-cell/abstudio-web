@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
   CheckCircle2,
@@ -47,6 +48,7 @@ function ContactFormCard({
   const [leadNotes, setLeadNotes] = useState(
     initialPlan ? `Interesado en: ${initialPlan}` : ""
   );
+  const [acceptedPrivacy, setAcceptedPrivacy] = useState(false);
   // Campo honeypot anti-bots
   const [honeypot, setHoneypot] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -87,6 +89,12 @@ function ContactFormCard({
       setError("Ingresa un número de WhatsApp válido (mínimo 8 dígitos).");
       return;
     }
+    if (!acceptedPrivacy) {
+      setError(
+        "Debes aceptar la Política de Privacidad para poder enviarnos tu solicitud."
+      );
+      return;
+    }
 
     setSubmitting(true);
     setError(null);
@@ -121,6 +129,7 @@ function ContactFormCard({
       setLeadCity("");
       setLeadProduct("");
       setLeadNotes("");
+      setAcceptedPrivacy(false);
     } catch {
       setError("No se pudo enviar tu solicitud. Escríbenos directo por WhatsApp.");
     } finally {
@@ -304,6 +313,33 @@ function ContactFormCard({
           className="w-full rounded-xl bg-[#090d16] border border-white/[0.14] px-4 py-3 text-base sm:text-sm text-white focus:border-indigo-400"
         />
       </div>
+
+      <label className="flex items-start gap-2.5 text-xs text-slate-300 cursor-pointer select-none">
+        <input
+          type="checkbox"
+          checked={acceptedPrivacy}
+          onChange={(e) => setAcceptedPrivacy(e.target.checked)}
+          className="mt-0.5 rounded border-white/25 bg-[#090d16] accent-indigo-500 shrink-0"
+        />
+        <span className="leading-relaxed">
+          Acepto la{" "}
+          <Link
+            href="/privacidad"
+            className="text-indigo-300 hover:text-indigo-200 underline"
+          >
+            Política de Privacidad
+          </Link>{" "}
+          y los{" "}
+          <Link
+            href="/terminos"
+            className="text-indigo-300 hover:text-indigo-200 underline"
+          >
+            Términos y Condiciones
+          </Link>{" "}
+          para que {companyName} me contacte sobre esta solicitud (Ley N.°
+          29733).
+        </span>
+      </label>
 
       {error && (
         <p

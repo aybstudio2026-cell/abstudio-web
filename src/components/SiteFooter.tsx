@@ -64,6 +64,16 @@ export default function SiteFooter({
                 Contacto
               </Link>
             </li>
+            <li>
+              <Link href="/privacidad" className="hover:text-white transition">
+                Política de Privacidad
+              </Link>
+            </li>
+            <li>
+              <Link href="/terminos" className="hover:text-white transition">
+                Términos y Condiciones
+              </Link>
+            </li>
           </ul>
         </div>
 
