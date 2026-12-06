@@ -1,26 +1,163 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  --background: #090d16;
+  --foreground: #f1f5f9;
+  --surface-1: #0e131f;
+  --surface-2: #111827;
+  --border-subtle: rgba(148, 163, 184, 0.14);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #090d16;
+  color: #f1f5f9;
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: clip;
+}
+
+::selection {
+  background: #4f46e5;
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid #818cf8;
+  outline-offset: 2px;
+}
+
+select option {
+  background-color: #0e131f;
+  color: #f1f5f9;
+}
+
+.hero-glow-orb {
+  position: absolute;
+  top: -160px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1100px, 140vw);
+  height: 520px;
+  background: radial-gradient(
+      circle at 35% 40%,
+      rgba(99, 102, 241, 0.24) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 68% 35%,
+      rgba(16, 185, 129, 0.16) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 50% 65%,
+      rgba(56, 189, 248, 0.1) 0%,
+      transparent 55%
+    );
+  filter: blur(72px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.linear-grid {
+  background-size: 64px 64px;
+  background-image: linear-gradient(
+      to right,
+      rgba(148, 163, 184, 0.045) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(148, 163, 184, 0.045) 1px,
+      transparent 1px
+    );
+  mask-image: radial-gradient(ellipse at 50% 15%, black 35%, transparent 80%);
+  -webkit-mask-image: radial-gradient(
+    ellipse at 50% 15%,
+    black 35%,
+    transparent 80%
+  );
+}
+
+.linear-panel {
+  background: rgba(15, 22, 36, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  box-shadow: 0 24px 50px -20px rgba(2, 6, 23, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Contraste WCAG AA >= 4.5:1 con texto blanco */
+.btn-linear-primary {
+  background: linear-gradient(135deg, #4f46e5 0%, #2563eb 60%, #047857 100%);
+  box-shadow: 0 2px 10px rgba(79, 70, 229, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-linear-primary:hover:not(:disabled) {
+  box-shadow: 0 6px 22px rgba(79, 70, 229, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  transform: translateY(-1px);
+}
+
+.btn-linear-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-linear-secondary {
+  background: rgba(148, 163, 184, 0.07);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-linear-secondary:hover:not(:disabled) {
+  background: rgba(148, 163, 184, 0.14);
+  border-color: rgba(148, 163, 184, 0.32);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.btn-linear-secondary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.top-light-ray {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(99, 102, 241, 0.65) 35%,
+    rgba(16, 185, 129, 0.65) 65%,
+    transparent 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
