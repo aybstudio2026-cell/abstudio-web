@@ -5,6 +5,7 @@ import { Plus, Power, Receipt, Building2, Edit3 } from "lucide-react";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import AdminModal from "@/components/admin/AdminModal";
 import {
+  formatDateTimePeru,
   formatMoney,
   formatShortDate,
   isoToLocalDateInput,
@@ -142,7 +143,7 @@ export default function TenantsBillingTab({
     try {
       const supabase = getSupabaseBrowserClient();
       const endIso = tPeriodEnd
-        ? new Date(`${tPeriodEnd}T23:59:59`).toISOString()
+        ? new Date(`${tPeriodEnd}T23:59:59-05:00`).toISOString()
         : null;
 
       if (editingTenant) {
@@ -519,7 +520,7 @@ export default function TenantsBillingTab({
                   <span className="text-slate-400">
                     · {pay.payment_method}
                     {pay.operation_code ? ` · Op: ${pay.operation_code}` : ""} ·{" "}
-                    {formatShortDate(pay.paid_at)}
+                    {formatDateTimePeru(pay.paid_at)}
                   </span>
                 </div>
                 <span className="font-mono font-bold text-emerald-400 shrink-0 tabular-nums">

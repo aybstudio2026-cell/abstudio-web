@@ -35,6 +35,7 @@ import SdrTab from "@/components/admin/SdrTab";
 import CompanyTab from "@/components/admin/CompanyTab";
 import TeamTab from "@/components/admin/TeamTab";
 import {
+  formatDateTimePeru,
   formatMoney,
   formatShortDate,
   LEAD_STATUS_LABELS,
@@ -848,7 +849,8 @@ export default function AdminDashboardClient() {
                             {l.business_name ? ` · ${l.business_name}` : ""}
                           </p>
                           <p className="text-[11px] text-slate-400 truncate">
-                            {l.product_interest || "General"} · {l.phone || "—"}
+                            {l.product_interest || "General"} · {l.phone || "—"} ·{" "}
+                            {formatDateTimePeru(l.created_at)}
                           </p>
                         </div>
                         <span className="shrink-0 font-mono text-[10px] px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-200">

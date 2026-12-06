@@ -136,11 +136,22 @@ export function safeExternalUrl(
   }
 }
 
+export const PERU_TIMEZONE = "America/Lima";
+
 export function toLocalDateInputValue(date: Date): string {
-  const y = date.getFullYear();
-  const m = String(date.getMonth() + 1).padStart(2, "0");
-  const d = String(date.getDate()).padStart(2, "0");
-  return `${y}-${m}-${d}`;
+  try {
+    return new Intl.DateTimeFormat("en-CA", {
+      timeZone: PERU_TIMEZONE,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(date);
+  } catch {
+    const y = date.getFullYear();
+    const m = String(date.getMonth() + 1).padStart(2, "0");
+    const d = String(date.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }
 }
 
 export function isoToLocalDateInput(iso: string | null | undefined): string {
@@ -170,8 +181,24 @@ export function sanitizeSlug(raw: string): string {
 export function formatShortDate(iso: string): string {
   try {
     return new Intl.DateTimeFormat("es-PE", {
+      timeZone: PERU_TIMEZONE,
       day: "2-digit",
       month: "short",
+    }).format(new Date(iso));
+  } catch {
+    return "";
+  }
+}
+
+export function formatDateTimePeru(iso: string): string {
+  try {
+    return new Intl.DateTimeFormat("es-PE", {
+      timeZone: PERU_TIMEZONE,
+      day: "2-digit",
+      month: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
     }).format(new Date(iso));
   } catch {
     return "";

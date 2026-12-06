@@ -14,8 +14,8 @@ import AdminModal from "@/components/admin/AdminModal";
 import ConfirmModal from "@/components/admin/ConfirmModal";
 import {
   buildWhatsAppUrl,
+  formatDateTimePeru,
   formatMoney,
-  formatShortDate,
   LEAD_STATUS_LABELS,
 } from "@/lib/format";
 import type { Lead, LeadStatus, Product } from "@/types/database";
@@ -277,7 +277,7 @@ export default function LeadsTab({
                       {l.source_channel || "WEB"}
                     </span>
                     <span className="text-[10px] font-mono text-slate-400">
-                      {formatShortDate(l.created_at)}
+                      {formatDateTimePeru(l.created_at)}
                     </span>
                     {Number(l.estimated_value) > 0 && (
                       <span className="text-[11px] font-mono font-bold text-emerald-400 tabular-nums">
